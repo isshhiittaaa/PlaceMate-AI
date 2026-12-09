@@ -1,71 +1,89 @@
 # PlaceMate AI – Intelligent Placement Assistance Platform
 
-PlaceMate AI is a full-stack placement assistance platform designed to simplify campus recruitment by connecting students, recruiters, and administrators through a centralized system.
+**PlaceMate AI** is a full-stack, AI-powered placement assistance platform designed to streamline campus recruitment by connecting students, recruiters, and administrators through a centralized system.
 
-The platform combines resume analysis, job matching, skill-gap analysis, and recruitment management to make the placement process more organized and data-driven.
+The platform simplifies the placement lifecycle through intelligent resume analysis, job matching, skill-gap identification, career recommendations, and recruitment management. It also integrates generative AI to provide personalized career guidance and learning roadmaps, helping students make informed career decisions.
 
 ## Key Features
 
-### Student Module
-
+### 1. Student Module
 - Student registration, login, and profile management.
 - Browse and explore available job opportunities.
-- Apply for jobs and track application status.
+- Apply for jobs and track application statuses.
 - Upload and analyze resumes.
-- Resume-to-job matching using TF-IDF and cosine similarity.
-- Skill extraction and skill-gap analysis.
-- Career recommendations based on existing skills.
+- View resume-to-job matching scores.
+- Identify missing skills through skill-gap analysis.
+- Manage projects, internships, and professional skills.
+- Access personalized career recommendations.
 
-### Recruiter Module
-
-- Recruiter dashboard.
+### 2. Recruiter Module
+- Dedicated recruiter dashboard.
 - Create, update, and manage job postings.
 - View applicants and their resume match scores.
+- Review student profiles and applications.
 - Update application statuses.
 - Manage recruitment rounds and interview feedback.
 
-### Admin Module
-
+### 3. Admin Module
 - Centralized administrative dashboard.
-- Manage students and recruiters.
+- Manage student and recruiter accounts.
 - Manage companies and job postings.
-- Monitor applications.
-- Manage job and user statuses.
+- Monitor applications and recruitment activities.
+- Manage user and job statuses.
 
-### AI-Powered Features
+### 4. AI-Powered Features
 
+**Resume Intelligence**
 - Resume parsing and information extraction.
 - Skill extraction using NLP techniques.
-- Resume and job-description similarity scoring.
-- Skill-gap analysis.
-- Career recommendations.
+- Resume-to-job matching using TF-IDF and cosine similarity.
+- Automated skill-gap identification.
+
+**AI Career Mentor**
+- AI-powered career guidance using Groq integration.
+- Personalized career recommendations.
+- Career assistance based on student profiles and skills.
+
+**Personalized Career Roadmaps**
+- AI-assisted learning roadmap generation.
+- Personalized skill-development planning.
+- Structured roadmap tasks and learning resources.
+- Career-oriented guidance based on skill gaps.
 
 ## Technology Stack
 
-| Component         | Technologies                      |
-| ----------------- | --------------------------------- |
-| Frontend          | React.js, JavaScript, CSS         |
-| Build Tool        | Vite                              |
-| Backend           | Python, Flask                     |
-| Database          | SQLAlchemy, relational database   |
-| Authentication    | JWT                               |
-| AI / NLP          | Python, TF-IDF, Cosine Similarity |
-| Resume Processing | PDF and TXT parsing               |
-| Version Control   | Git and GitHub                    |
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, CSS |
+| Build Tool | Vite |
+| Backend | Python, Flask |
+| Database | PostgreSQL, SQLAlchemy |
+| Authentication | JWT |
+| AI Integration | Groq API |
+| Machine Learning | Scikit-learn, TF-IDF, Cosine Similarity |
+| NLP | Python NLP techniques |
+| Resume Processing | PDF and TXT parsing |
+| API Communication | REST APIs |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
 ```text
-PlaceMate/
+PlaceMate-AI/
 │
 ├── backend/
 │   ├── app/
 │   │   ├── ai/
+│   │   │   ├── career_mentor.py
+│   │   │   ├── groq_service.py
+│   │   │   ├── roadmap_generator.py
+│   │   │   └── skill_gap_analyzer.py
 │   │   ├── models/
 │   │   ├── routes/
 │   │   ├── services/
 │   │   └── utils/
 │   ├── migrations/
+│   ├── .env.example
 │   ├── requirements.txt
 │   └── run.py
 │
@@ -94,77 +112,145 @@ PlaceMate/
 
 ### Prerequisites
 
+Make sure you have the following installed:
+
 - Python 3.12+
 - Node.js and npm
-- A configured relational database
+- PostgreSQL
 - Git
+- Groq API key for AI-powered features
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/isshhiittaaa/PlaceMate-AI.git
+git clone https://github.com/isshhhiittaaa/PlaceMate-AI.git
 cd PlaceMate-AI
 ```
 
 ### 2. Backend Setup
 
+Navigate to the backend directory:
+
 ```powershell
 cd backend
+```
+
+Create a virtual environment:
+
+```powershell
 python -m venv venv
+```
+
+Activate the environment:
+
+```powershell
 .\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-Configure your backend environment variables in a local `.env` file according to the application's configuration. Do not commit this file.
+### 3. Configure Environment Variables
 
-Start the Flask server:
+Create a `.env` file inside the `backend` directory using `.env.example` as a reference.
 
-```powershell
-flask --app "app:create_app" run --debug
+Configure the following variables:
+
+```env
+SECRET_KEY=your_flask_secret_key
+JWT_SECRET_KEY=your_jwt_secret_key
+DATABASE_URL=your_postgresql_connection_string
+GROQ_API_KEY=your_groq_api_key
 ```
 
-Backend URL: `http://127.0.0.1:5000`
+Replace the placeholder values with your actual credentials.
 
-### 3. Frontend Setup
+**Important:** Never commit your `.env` file or expose API keys and database credentials publicly.
+
+### 4. Database Setup
+
+- Create a PostgreSQL database.
+- Configure `DATABASE_URL` in your backend `.env` file.
+- Apply the database migrations using Flask-Migrate:
+
+```powershell
+flask db upgrade
+```
+
+### 5. Run the Backend
+
+From the backend directory:
+
+```powershell
+python run.py
+```
+
+Backend URL:
+
+`http://127.0.0.1:5000`
+
+### 6. Run the Frontend
 
 Open a separate terminal:
 
 ```powershell
 cd frontend
+```
+
+Install dependencies:
+
+```powershell
 npm install
+```
+
+Start the development server:
+
+```powershell
 npm run dev
 ```
 
-Frontend URL: `http://localhost:5173`
+Frontend URL:
+
+`http://localhost:5173`
 
 ## Current Development Status
 
-- [x] Student, recruiter, and admin modules.
-- [x] Authentication and role-based access.
+- [x] Student registration, authentication, and profile management.
+- [x] Recruiter and administrator modules.
+- [x] Role-based access control.
 - [x] Job posting and application management.
 - [x] Resume parsing and skill extraction.
-- [x] Resume-job similarity scoring.
+- [x] Resume-to-job similarity scoring.
 - [x] Skill-gap analysis and career recommendations.
 - [x] Recruitment round management.
-- [ ] Generative AI-powered career assistance.
+- [x] Student projects and internship management.
+- [x] Groq-powered AI integration.
+- [x] AI Career Mentor.
+- [x] Personalized AI Career Roadmap Generator.
+- [x] Learning resources and roadmap tasks.
 - [ ] AI-driven mock interview preparation.
-- [ ] Personalized AI learning roadmaps.
+- [ ] Advanced RAG-based contextual career assistance.
 
 ## Future Enhancements
 
-- Generative AI career mentor chatbot.
 - AI-assisted resume improvement and job-description tailoring.
-- Personalized skill development roadmaps.
-- AI-generated mock interview questions and feedback.
-- Retrieval-Augmented Generation (RAG) for contextual career guidance.
+- AI-generated mock interview questions and personalized feedback.
+- Retrieval-Augmented Generation (RAG) for context-aware career guidance.
+- Advanced analytics for placement trends and student performance.
+- Personalized career development recommendations.
 
 ## Author
 
-**Ishita Srivastava**
-B.Tech – Computer Science and Engineering
+**Ishita Srivastava**  
+B.Tech – Computer Science and Engineering  
 KIIT University
 
-GitHub: [@isshhiittaaa](https://github.com/isshhiittaaa)
+GitHub: [@isshhhiittaaa](https://github.com/isshhhiittaaa)
+
+**Project Repository:** [PlaceMate AI](https://github.com/isshhhiittaaa/PlaceMate-AI)
 
 ---
 
